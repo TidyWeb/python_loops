@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Loops — From While True to Advanced Patterns</title>
+  <link rel="stylesheet" href="library-guide.css">
+  <style>
+    .route {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      margin: 0 0 34px;
+      padding: 14px;
+      border: 2px solid var(--navy);
+      border-radius: 14px;
+      background: var(--paper);
+      box-shadow: 6px 6px 0 var(--navy);
+    }
+    .route a {
+      flex: 0 0 auto;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: #e8edf4;
+      font-family: "Courier New", monospace;
+      font-size: .82rem;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .route a:hover, .route a:focus { background: var(--yellow); }
+    .level-banner {
+      margin: 52px 0 20px;
+      padding: 12px 18px;
+      border: 2px solid var(--navy);
+      color: var(--navy);
+      background: var(--yellow);
+      font-family: "Courier New", monospace;
+      font-size: .9rem;
+      font-weight: 700;
+      letter-spacing: .09em;
+      text-transform: uppercase;
+    }
+    .loop-card { scroll-margin-top: 18px; }
+    .loop-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; }
+    .loop-grid .lane:first-child { background: #f7f9fc; }
+    .plain-code {
+      display: inline-block;
+      padding: .08em .35em;
+      border-radius: 4px;
+      color: #17202a;
+      background: #e8edf4;
+      font-family: "Courier New", monospace;
+      font-size: .94em;
+    }
+    .trace {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-left: 4px solid var(--blue);
+      background: #eef6ff;
+      font-size: .93rem;
+    }
+    .warning {
+      border-left-color: var(--coral);
+      background: #fff1ed;
+    }
+    .keyword { color: #ffd23f; }
+    .function { color: #7dd3fc; }
+    .value { color: #86efac; }
+    .comment { color: #a7b4c6; }
+    .decision-table {
+      width: 100%;
+      margin-top: 16px;
+      border-collapse: collapse;
+      font-size: .95rem;
+    }
+    .decision-table th, .decision-table td {
+      padding: 10px 12px;
+      border: 1px solid var(--line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .decision-table th { background: #fff3bd; }
+    @media (max-width: 760px) {
+      .loop-grid { grid-template-columns: 1fr; }
+      .route { box-shadow: 4px 4px 0 var(--navy); }
+    }
+  </style>
+</head>
+<body>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <p class="eyebrow">Python foundations · complete visual guide</p>
+      <h1>Loops: make Python repeat</h1>
+      <p class="intro">Start with <code>while True</code>, learn the everyday loop patterns, then climb towards generators, iterator tools and asynchronous loops. Read it in order the first time.</p>
+      <nav class="page-switcher" aria-label="Related Python reference pages">
+        <a href="index.html" aria-current="page">Loops guide</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="how-to-read" aria-label="How to read each loop card">
+      <div class="import-key"><strong>1 · CODE</strong><p>The literal Python, including colons and indentation.</p></div>
+      <div class="call-key"><strong>2 · READ IT AS</strong><p>A plain-English translation of the instruction.</p></div>
+      <div class="does-key"><strong>3 · WHAT HAPPENS</strong><p>The values Python visits and the result it produces.</p></div>
+    </section>
+
+    <nav class="route" aria-label="Loops learning route">
+      <a href="#while-true">while True</a>
+      <a href="#while-condition">while condition</a>
+      <a href="#for-item">for item</a>
+      <a href="#range">range</a>
+      <a href="#enumerate">enumerate</a>
+      <a href="#zip">zip</a>
+      <a href="#control">break / continue</a>
+      <a href="#nested">nested</a>
+      <a href="#comprehensions">comprehensions</a>
+      <a href="#generators">generators</a>
+      <a href="#itertools">itertools</a>
+      <a href="#async">async for</a>
+    </nav>
+
+    <p class="notice"><strong>The loop rule:</strong> Python repeats every indented line beneath the loop. When the indentation ends, the loop’s repeated work ends.</p>
+
+    <div class="level-banner">Level 1 · Control repetition yourself</div>
+    <section class="library-list" aria-label="Beginning loop patterns">
+      <article class="library-card loop-card" id="while-true">
+        <header class="card-heading"><h2>1. <code>while True</code></h2><span>Repeat until you explicitly stop</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre><span class="keyword">while</span> <span class="value">True</span>:
+    answer = <span class="function">input</span>(<span class="value">"Type quit: "</span>)
+
+    <span class="keyword">if</span> answer == <span class="value">"quit"</span>:
+        <span class="keyword">break</span>
+
+    <span class="function">print</span>(<span class="value">"Try again"</span>)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“Keep repeating forever. Ask for an answer. If the answer is <code>quit</code>, break out of the loop.”</p><div class="trace warning"><strong>Safety:</strong> a <code>while True</code> loop needs a reachable <code>break</code>, return, exception, or external stop.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>The loop can run any number of times. Python does not know the number in advance; the user decides when it ends.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="while-condition">
+        <header class="card-heading"><h2>2. <code>while</code> with a condition</h2><span>Repeat while a question remains true</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>count = <span class="value">1</span>
+
+<span class="keyword">while</span> count &lt;= <span class="value">3</span>:
+    <span class="function">print</span>(count)
+    count = count + <span class="value">1</span></pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“While <code>count</code> is 3 or less, print it and add 1.”</p><div class="trace"><strong>Changing line:</strong> <code>count = count + 1</code> moves the loop towards its stopping condition.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Python prints <strong>1, 2, 3</strong>. After the third pass, <code>count</code> becomes 4, so the question becomes false.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="level-banner">Level 2 · Let Python visit a collection</div>
+    <section class="library-list" aria-label="Everyday for loop patterns">
+      <article class="library-card loop-card" id="for-item">
+        <header class="card-heading"><h2>3. <code>for item in collection</code></h2><span>The everyday Python loop</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>fruits = [<span class="value">"apple"</span>, <span class="value">"pear"</span>, <span class="value">"plum"</span>]
+
+<span class="keyword">for</span> fruit <span class="keyword">in</span> fruits:
+    <span class="function">print</span>(fruit)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“For each <code>fruit</code> in the list called <code>fruits</code>, print that fruit.”</p><div class="trace"><code>fruit</code> is a temporary name. Its value changes on each pass.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>First <code>fruit</code> is <strong>apple</strong>, then <strong>pear</strong>, then <strong>plum</strong>. The loop ends when the list runs out.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="range">
+        <header class="card-heading"><h2>4. <code>range()</code></h2><span>Repeat a known number of times</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre><span class="keyword">for</span> number <span class="keyword">in</span> <span class="function">range</span>(<span class="value">1, 6</span>):
+    <span class="function">print</span>(number)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“For every number starting at 1 and stopping before 6, print the number.”</p><div class="trace"><code>range(start, stop)</code> includes the start but excludes the stop.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Python produces <strong>1, 2, 3, 4, 5</strong>. The literal stop value, 6, is not produced.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="dictionary">
+        <header class="card-heading"><h2>5. Loop through a dictionary</h2><span>Visit labels and values together</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>scores = {<span class="value">"Ava": 8, "Leo": 6</span>}
+
+<span class="keyword">for</span> name, score <span class="keyword">in</span> scores.<span class="function">items</span>():
+    <span class="function">print</span>(name, score)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“For each name-and-score pair in the dictionary, put the two parts into <code>name</code> and <code>score</code>.”</p></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p><code>.items()</code> supplies two values per pass: first <strong>Ava and 8</strong>, then <strong>Leo and 6</strong>.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="enumerate">
+        <header class="card-heading"><h2>6. <code>enumerate()</code></h2><span>Get the position and the item</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>tasks = [<span class="value">"wash", "dry", "put away"</span>]
+
+<span class="keyword">for</span> position, task <span class="keyword">in</span> <span class="function">enumerate</span>(tasks, start=<span class="value">1</span>):
+    <span class="function">print</span>(position, task)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“Number each task, starting the displayed positions at 1.”</p><div class="trace">Use this instead of manually increasing a counter.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Python produces <strong>1 wash</strong>, <strong>2 dry</strong>, and <strong>3 put away</strong>.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="zip">
+        <header class="card-heading"><h2>7. <code>zip()</code></h2><span>Walk through collections side by side</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>names = [<span class="value">"Ava", "Leo"</span>]
+scores = [<span class="value">8, 6</span>]
+
+<span class="keyword">for</span> name, score <span class="keyword">in</span> <span class="function">zip</span>(names, scores):
+    <span class="function">print</span>(name, score)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“Pair the first name with the first score, then the second name with the second score.”</p></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>The pairs are <strong>Ava and 8</strong>, then <strong>Leo and 6</strong>. Ordinary <code>zip</code> stops when the shortest collection ends.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="level-banner">Level 3 · Control the route through a loop</div>
+    <section class="library-list" aria-label="Loop control patterns">
+      <article class="library-card loop-card" id="control">
+        <header class="card-heading"><h2>8. <code>break</code>, <code>continue</code> and <code>else</code></h2><span>Stop, skip, or confirm completion</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>numbers = [<span class="value">3, -1, 7, 12</span>]
+
+<span class="keyword">for</span> number <span class="keyword">in</span> numbers:
+    <span class="keyword">if</span> number &lt; <span class="value">0</span>:
+        <span class="keyword">continue</span>
+    <span class="keyword">if</span> number &gt; <span class="value">10</span>:
+        <span class="keyword">break</span>
+    <span class="function">print</span>(number)
+<span class="keyword">else</span>:
+    <span class="function">print</span>(<span class="value">"Finished without break"</span>)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>Skip negatives. Stop completely at the first number over 10. Print every other number.</p><table class="decision-table"><tr><th>Word</th><th>Effect</th></tr><tr><td><code>continue</code></td><td>Skip this pass</td></tr><tr><td><code>break</code></td><td>End the loop</td></tr><tr><td><code>else</code></td><td>Run only if no break occurred</td></tr></table></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Python prints <strong>3</strong>, skips −1, prints <strong>7</strong>, then stops at 12. The <code>else</code> block does not run because <code>break</code> happened.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="nested">
+        <header class="card-heading"><h2>9. Nested loops</h2><span>A complete inner loop for every outer item</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>sizes = [<span class="value">"S", "M"</span>]
+colours = [<span class="value">"red", "blue"</span>]
+
+<span class="keyword">for</span> size <span class="keyword">in</span> sizes:
+    <span class="keyword">for</span> colour <span class="keyword">in</span> colours:
+        <span class="function">print</span>(size, colour)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“For each size, go through every colour.” The second loop is indented because it lives inside the first.</p></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Python creates four combinations: <strong>S red</strong>, <strong>S blue</strong>, <strong>M red</strong>, and <strong>M blue</strong>.</p><div class="trace warning">Two collections of 1,000 items create 1,000,000 inner passes. Nested loops can grow quickly.</div></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="accumulator">
+        <header class="card-heading"><h2>10. Build a result as you loop</h2><span>The accumulator pattern</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>prices = [<span class="value">3.50, 2.00, 4.25</span>]
+total = <span class="value">0</span>
+
+<span class="keyword">for</span> price <span class="keyword">in</span> prices:
+    total = total + price
+
+<span class="function">print</span>(total)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>Start the total at zero. Add each price to the running total.</p><div class="trace">In real code, <code>sum(prices)</code> is shorter. This expanded form reveals how accumulation works.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>The value of <code>total</code> becomes <strong>3.50</strong>, then <strong>5.50</strong>, then <strong>9.75</strong>.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="level-banner">Level 4 · Compact and reusable loop patterns</div>
+    <section class="library-list" aria-label="Intermediate loop patterns">
+      <article class="library-card loop-card" id="comprehensions">
+        <header class="card-heading"><h2>11. List comprehensions</h2><span>A loop that constructs a list</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre>numbers = [<span class="value">1, 2, 3, 4, 5</span>]
+
+squares = [
+    number ** <span class="value">2</span>
+    <span class="keyword">for</span> number <span class="keyword">in</span> numbers
+    <span class="keyword">if</span> number % <span class="value">2</span> == <span class="value">1</span>
+]</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“Make a list of each number squared, for every number in <code>numbers</code>, if that number is odd.”</p><div class="trace warning">Use a normal loop when the comprehension becomes difficult to read or needs several actions.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Only 1, 3 and 5 pass the filter. Their squares produce <code>[1, 9, 25]</code>.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="generators">
+        <header class="card-heading"><h2>12. Generator expressions and <code>yield</code></h2><span>Produce values only when requested</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre><span class="keyword">def</span> <span class="function">count_up_to</span>(limit):
+    number = <span class="value">1</span>
+    <span class="keyword">while</span> number &lt;= limit:
+        <span class="keyword">yield</span> number
+        number += <span class="value">1</span>
+
+<span class="keyword">for</span> number <span class="keyword">in</span> <span class="function">count_up_to</span>(<span class="value">3</span>):
+    <span class="function">print</span>(number)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p><code>yield</code> hands one value to the loop and pauses the function. The next pass resumes where it stopped.</p><div class="trace">A generator expression uses round brackets: <code>(x * 2 for x in numbers)</code>.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>The generator supplies <strong>1</strong>, <strong>2</strong>, then <strong>3</strong>. It does not build the entire result in memory first.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="level-banner">Level 5 · Advanced iteration</div>
+    <section class="library-list" aria-label="Advanced loop patterns">
+      <article class="library-card loop-card" id="itertools">
+        <header class="card-heading"><h2>13. <code>itertools</code></h2><span>Combine and transform loops without nesting by hand</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre><span class="keyword">from</span> itertools <span class="keyword">import</span> product
+
+sizes = [<span class="value">"S", "M"</span>]
+colours = [<span class="value">"red", "blue"</span>]
+
+<span class="keyword">for</span> size, colour <span class="keyword">in</span> <span class="function">product</span>(sizes, colours):
+    <span class="function">print</span>(size, colour)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“Give me every possible pairing from these two collections.”</p><table class="decision-table"><tr><th>Tool</th><th>Job</th></tr><tr><td><code>chain</code></td><td>Join sequences</td></tr><tr><td><code>islice</code></td><td>Take a portion lazily</td></tr><tr><td><code>product</code></td><td>All combinations</td></tr><tr><td><code>groupby</code></td><td>Group adjacent matching items</td></tr></table></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>This produces the same four combinations as the earlier nested loop, but the intention—every possible combination—is named directly.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="sentinel">
+        <header class="card-heading"><h2>14. Iterator and sentinel loops</h2><span>Stop when a special value appears</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre><span class="keyword">with</span> <span class="function">open</span>(<span class="value">"report.txt"</span>) <span class="keyword">as</span> file:
+    <span class="keyword">for</span> line <span class="keyword">in</span> file:
+        clean_line = line.<span class="function">strip</span>()
+        <span class="keyword">if</span> clean_line == <span class="value">"END"</span>:
+            <span class="keyword">break</span>
+        <span class="function">print</span>(clean_line)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>Read the file one line at a time. The word <code>END</code> is a sentinel: a special value meaning “stop”.</p></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Only one line is held for each pass. This works well for files much larger than the computer’s available memory.</p></div>
+        </div>
+      </article>
+
+      <article class="library-card loop-card" id="async">
+        <header class="card-heading"><h2>15. <code>async for</code></h2><span>Wait for values without freezing other work</span></header>
+        <div class="loop-grid">
+          <div class="lane"><h3>CODE</h3><pre><span class="keyword">async def</span> <span class="function">show_messages</span>(message_stream):
+    <span class="keyword">async for</span> message <span class="keyword">in</span> message_stream:
+        <span class="function">print</span>(message)</pre></div>
+          <div class="lane"><h3>READ IT AS</h3><p>“As each message becomes available, process it. While waiting, allow the program to do other asynchronous work.”</p><div class="trace warning"><code>async for</code> only works with an asynchronous iterable and normally runs inside an event loop.</div></div>
+          <div class="lane"><h3>WHAT HAPPENS</h3><p>Values may arrive over time from a network stream, live feed, or asynchronous service. The loop does not require them all to exist at the start.</p></div>
+        </div>
+      </article>
+    </section>
+
+    <div class="level-banner">Choose the simplest loop that fits</div>
+    <section class="library-card" aria-labelledby="chooser-heading">
+      <header class="card-heading"><h2 id="chooser-heading">Loop chooser</h2><span>A quick decision guide</span></header>
+      <div class="lane">
+        <table class="decision-table">
+          <thead><tr><th>Your situation</th><th>Use</th></tr></thead>
+          <tbody>
+            <tr><td>You know the collection to visit</td><td><code>for item in collection</code></td></tr>
+            <tr><td>You know how many repetitions you need</td><td><code>for number in range(...)</code></td></tr>
+            <tr><td>You repeat while a condition remains true</td><td><code>while condition</code></td></tr>
+            <tr><td>You do not know when the user or process will stop</td><td><code>while True</code> with a clear exit</td></tr>
+            <tr><td>You need the position as well as the item</td><td><code>enumerate(...)</code></td></tr>
+            <tr><td>You need matching items from multiple collections</td><td><code>zip(...)</code></td></tr>
+            <tr><td>You are building one simple new list</td><td>A list comprehension</td></tr>
+            <tr><td>You are processing a large or endless stream</td><td>A generator or iterator</td></tr>
+            <tr><td>Values arrive asynchronously over time</td><td><code>async for</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer><div class="footer-inner"><p>Start simple. A clear ordinary <code>for</code> loop is usually better than a clever compact one.</p></div></footer>
+</body>
+</html>
